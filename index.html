@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>C2Exit — Offline Synology C2 OneStorage Cost Calculator &amp; Backup Migration Checklist</title>
+  <meta name="description" content="Synology C2 legacy auto-renew plans move to C2 OneStorage (300 GB min at 29.99 USD/EUR per year) on your next billing cycle. Compare editable backup costs and export a safe migration checklist 100% offline.">
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/c2-exit/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/c2-exit/">
+  <meta property="og:title" content="C2Exit — Offline Synology C2 OneStorage Cost Calculator &amp; Backup Migration Checklist">
+  <meta property="og:description" content="Synology C2 legacy auto-renew plans move to C2 OneStorage (300 GB min at 29.99 USD/EUR per year) on your next billing cycle. Compare editable backup costs and export a safe migration checklist 100% offline.">
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/c2-exit/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="C2Exit — Offline Synology C2 OneStorage Cost Calculator &amp; Backup Migration Checklist">
+  <meta name="twitter:description" content="Synology C2 legacy auto-renew plans move to C2 OneStorage (300 GB min at 29.99 USD/EUR per year) on your next billing cycle. Compare editable backup costs and export a safe migration checklist 100% offline.">
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/c2-exit/assets/og-image.png">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "C2Exit \u2014 Synology C2 OneStorage Cost Calculator & Offline Migration Checklist", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web (100% Offline Static HTML)", "url": "https://tlf2232003-lgtm.github.io/c2-exit/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "100% offline Synology C2 OneStorage cost calculator and safe Hyper Backup migration checklist with editable provider rates and zero destructive commands."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does the Synology C2 OneStorage transition affect legacy plans?", "acceptedAnswer": {"@type": "Answer", "text": "According to Synology's KB, starting December 22, 2026, legacy C2 Storage plans with auto-renewal enabled transition to C2 OneStorage, and the new pricing applies on the next billing cycle. Already-paid current cycles are not affected."}}, {"@type": "Question", "name": "Why do 100 GB users see a higher annual bill under C2 OneStorage?", "acceptedAnswer": {"@type": "Answer", "text": "C2 OneStorage removes the Basic/Advanced split and sets 300 GB at 29.99 USD or EUR per year as the entry tier for former 100 GB and 300 GB plans. Users report legacy 100 GB plans at \u20ac9.99/yr transitioning to the 300 GB plan at \u20ac29.99/yr because the minimum tier is now 300 GB."}}, {"@type": "Question", "name": "Does C2Exit connect to my NAS, Synology account, or generate delete commands?", "acceptedAnswer": {"@type": "Answer", "text": "No. C2Exit runs 100% offline in your browser with zero network requests (CSP connect-src 'none') and never generates destructive deletion commands. It guides you through a parallel backup, integrity check, and test restore before disabling auto-renewal."}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-badge">C2EXIT</span>
+        <span>Synology C2 OneStorage Cost &amp; Safe Migration Tool</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill good">100% Offline · connect-src 'none'</span>
+        <span class="pill">Zero Destructive Commands</span>
+        <span id="proStatusBadge" class="pill warn">FREE MODE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Compare Your Synology C2 OneStorage Renewal Cost Offline</h1>
+      <p class="lead">
+        Starting <strong>Dec 22, 2026</strong>, legacy C2 Storage plans with auto-renew move to <strong>C2 OneStorage</strong> on their next cycle (100 GB &amp; 300 GB plans map to <strong>300 GB at 29.99 USD/EUR/yr</strong>; already-paid cycles are unaffected). Model your actual GB usage with editable provider rates and export a safe migration checklist.
+      </p>
+
+      <div class="fact-strip">
+        <div class="fact-card">
+          <div class="label">Official Transition Start</div>
+          <div class="value">Dec 22, 2026</div>
+          <div class="note">Applies to next cycle for auto-renewing legacy plans; current paid cycle stays unchanged.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">OneStorage Entry Tier</div>
+          <div class="value">300 GB · 29.99 / yr</div>
+          <div class="note">USD or EUR per Synology KB; Basic/Advanced split removed.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">100 GB User Reports</div>
+          <div class="value">€9.99 → €29.99 / yr</div>
+          <div class="note">Users report legacy 100 GB at €9.99/yr moving to 300 GB (€29.99/yr) due to the higher minimum tier.</div>
+        </div>
+        <div class="fact-card">
+          <div class="label">1 TB+ Rates</div>
+          <div class="value">Fully Editable</div>
+          <div class="note">Community summaries vary (€77.99 vs €79.99/yr); edit any provider price directly below.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="calculator">
+      <h2>1. Your Current Synology C2 Usage &amp; Renewal Cycle</h2>
+      <p class="sub">All numbers stay in your browser (localStorage only). Edit any rate to match your invoice or VAT region.</p>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="usedGb">Current Backup Size (GB)</label>
+          <input id="usedGb" type="number" min="1" max="50000" step="1" value="95">
+          <span class="hint">Check Hyper Backup task target size in DSM.</span>
+        </div>
+        <div class="field">
+          <label for="legacyTier">Legacy C2 Plan</label>
+          <select id="legacyTier">
+            <option value="100gb">Legacy 100 GB (Basic)</option>
+            <option value="300gb">Legacy 300 GB</option>
+            <option value="1tb">Legacy 1 TB+</option>
+            <option value="custom">Custom / Other</option>
+          </select>
+          <span class="hint">Pre-fills editable reference cost below.</span>
+        </div>
+        <div class="field">
+          <label for="legacyAnnualCost">Your Previous Annual Cost</label>
+          <input id="legacyAnnualCost" type="number" min="0" step="0.01" value="9.99">
+          <span class="hint">User-reported 100 GB default: 9.99 (editable).</span>
+        </div>
+        <div class="field">
+          <label for="currency">Display Currency</label>
+          <select id="currency">
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+          <span class="hint">Synology lists 29.99 in both USD and EUR.</span>
+        </div>
+        <div class="field">
+          <label for="renewalDate">Next Renewal Date</label>
+          <input id="renewalDate" type="date" value="2027-02-15">
+          <span class="hint">When the next cycle bills.</span>
+        </div>
+        <div class="field">
+          <label for="autoRenew">Auto-Renewal Status</label>
+          <select id="autoRenew">
+            <option value="on">Enabled (ON)</option>
+            <option value="off">Disabled (OFF)</option>
+          </select>
+          <span class="hint">Only auto-renewing plans transition automatically.</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="field">
+          <label for="oneStorage1TbRate">Editable C2 OneStorage 1 TB Annual Rate</label>
+          <input id="oneStorage1TbRate" type="number" min="0" step="0.01" value="79.99">
+          <span class="hint">Community summaries report €77.99 or €79.99/yr — enter your exact quote for ≥301 GB usage.</span>
+        </div>
+      </div>
+
+      <div id="cycleBanner" class="banner warn"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi warn">
+          <div class="k-label">Estimated C2 OneStorage / Year</div>
+          <div class="k-val" id="kpiC2Annual">€29.99</div>
+          <div class="k-sub" id="kpiC2Sub">300 GB minimum tier</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Annual Change vs Legacy</div>
+          <div class="k-val" id="kpiDelta">+€20.00/yr</div>
+          <div class="k-sub" id="kpiDeltaSub">vs entered legacy cost</div>
+        </div>
+        <div class="kpi good">
+          <div class="k-label">Lowest Editable Alternative</div>
+          <div class="k-val" id="kpiBestAlt">—</div>
+          <div class="k-sub" id="kpiBestAltSub">Based on editable table below</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Next Renewal Countdown</div>
+          <div class="k-val" id="kpiRenew">—</div>
+          <div class="k-sub" id="kpiRenewSub">Cycle status</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="comparison">
+      <h2>2. Editable Backup Provider Comparison (1-Year, 3-Year &amp; 5-Year TCO)</h2>
+      <p class="sub">Every rate below is an editable reference value so you can plug in your exact VAT, currency, or regional pricing. No affiliate links are active.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider &amp; Hyper Backup Protocol</th>
+              <th>Editable Rate</th>
+              <th>Annual</th>
+              <th>3-Year TCO</th>
+              <th>5-Year TCO</th>
+              <th>3-Yr Savings vs C2</th>
+            </tr>
+          </thead>
+          <tbody id="providerTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row no-print">
+        <button type="button" id="resetRatesBtn">Reset Reference Rates</button>
+        <button type="button" class="primary" id="exportMdBtn">Download Markdown Checklist (Free)</button>
+        <button type="button" id="printBtn">Print / Save 1-Page PDF</button>
+      </div>
+    </section>
+
+    <section class="panel" id="checklist">
+      <h2>3. Safe Hyper Backup Migration Checklist (Non-Destructive)</h2>
+      <p class="sub">Progress saves locally in your browser. Never delete your old C2 task or cancel your subscription until your new target passes both an Integrity Check and a Test Restore.</p>
+
+      <div class="banner safe">
+        <strong>Safety Policy:</strong> C2Exit never generates destructive deletion commands (<code>rm</code>, <code>purge</code>, or forced C2 removal). Keep your existing C2 snapshots intact until your new destination is verified.
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;">
+        <span>Verification Progress</span>
+        <strong id="checkProgressText">0 / 12 steps verified (0%)</strong>
+      </div>
+      <div class="progress-bar"><div id="checkProgressFill" class="progress-fill"></div></div>
+
+      <div id="checklistContainer"></div>
+    </section>
+
+    <section class="panel pro-box" id="pro-section">
+      <h2>4. Multi-NAS Fleet Planner &amp; Offline Pro Exports <span class="pro-badge">PRO · $12 ONE-TIME</span></h2>
+      <p class="sub">Managing multiple Synology NAS units or client Hyper Backup targets? Unlock Multi-NAS fleet TCO aggregation, CSV cost tables, full fleet Markdown runbooks, and <code>.ics</code> renewal reminder calendars (7-day &amp; 48-hour alerts).</p>
+
+      <div id="proUnlockArea" class="no-print">
+        <div class="btn-row">
+          <a id="buyProBtn" class="btn primary" href="#pro-section">Get Offline Pro ZIP ($12 one-time)</a>
+        </div>
+        <div class="unlock-row">
+          <input id="proCodeInput" type="text" placeholder="Enter unlock code (C2EXIT-PRO-XXXX)">
+          <button type="button" id="unlockProBtn">Unlock Pro Locally</button>
+        </div>
+        <div id="proUnlockMsg" style="font-size:0.84rem;color:var(--muted);margin-top:8px;"></div>
+      </div>
+
+      <div id="proFleetPanel" style="display:none;margin-top:16px;">
+        <div class="grid-3 no-print">
+          <div class="field">
+            <label for="fleetNasName">NAS Name / Label</label>
+            <input id="fleetNasName" type="text" placeholder="e.g., DS923+ Offsite">
+          </div>
+          <div class="field">
+            <label for="fleetNasGb">Used Backup Size (GB)</label>
+            <input id="fleetNasGb" type="number" min="1" value="150">
+          </div>
+          <div class="field">
+            <label for="fleetNasDate">Renewal Date</label>
+            <input id="fleetNasDate" type="date" value="2027-03-01">
+          </div>
+        </div>
+        <div class="btn-row no-print">
+          <button type="button" class="primary" id="addNasBtn">Add NAS to Fleet</button>
+          <button type="button" id="exportFleetMdBtn">Download Fleet Runbook (.md)</button>
+          <button type="button" id="exportCsvBtn">Download Cost Matrix (.csv)</button>
+          <button type="button" id="exportIcsBtn">Download Renewal Reminders (.ics)</button>
+        </div>
+
+        <div id="fleetSummary" class="banner safe" style="margin-top:14px;"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>NAS</th>
+                <th>Used GB</th>
+                <th>Renewal Date</th>
+                <th>C2 OneStorage</th>
+                <th>Lowest Editable Alt</th>
+                <th>3-Yr Savings</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="fleetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="faq">
+      <h2>Verified Facts &amp; FAQ</h2>
+      <div class="faq-item">
+        <h3>What did Synology officially announce about C2 OneStorage?</h3>
+        <p>Per <a href="https://kb.synology.com/C2/tutorial/Plan_Change_2026_C2_Storage" target="_blank" rel="noopener noreferrer">Synology's C2 Storage Plan Change KB</a>, C2 OneStorage removes the Basic/Advanced split. Legacy 100 GB and 300 GB plans transition to the 300 GB tier at 29.99 USD or EUR per year. Starting December 22, 2026, legacy plans with auto-renewal enabled transition to OneStorage with new pricing applying on the next billing cycle; already-paid cycles are unaffected.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where does the €9.99/year legacy 100 GB price come from?</h3>
+        <p>The €9.99/yr figure comes from user-reported renewal notices and community summaries (it is not listed on the Synology KB transition page). While per-GB pricing remains similar, users who only need ≤100 GB see a higher annual bill because the new minimum tier is 300 GB.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why are 1 TB+ and alternative provider rates editable?</h3>
+        <p>Community reports cite €77.99 vs €79.99/yr for 1 TB+ depending on region and VAT, and S3/Storage Box pricing varies by currency and tax. Making every rate editable ensures your TCO calculation matches your actual invoice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      C2Exit is an independent, 100% offline planning calculator and Hyper Backup checklist. Not affiliated with Synology Inc. Always verify billing terms in your official Synology C2 portal before changing subscriptions.
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
